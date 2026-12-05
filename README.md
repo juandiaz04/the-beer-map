@@ -23,6 +23,7 @@ Pregunta: *¿las cervezas se agrupan por cómo saben, y esos grupos coinciden co
 | `02_variable_selection_filtering.ipynb` | → Variable selection and filtering | `data/interim/cervezas_filtradas.csv` |
 | `03_transformations.ipynb` | → Transformations | `data/processed/X_clustering.csv`, `ids.csv`, `weka/cervezas_features.arff` (sin etiquetas) |
 | `04_distance_measure.ipynb` | Methodology → Distance measure | comparación Minkowski / Aitchison / Mahalanobis |
+| `05_number_of_clusters.ipynb` | Methodology → Choosing the number of clusters | dendrograma y scree plot (Ward), codo de J, silueta, separación, EM con CV y BIC, estabilidad; k = 6 (5 igual de defendible) |
 
 Figuras para Overleaf (PDF y PNG, en inglés) en `figs/report/`.
 
