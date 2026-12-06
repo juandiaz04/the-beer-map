@@ -24,6 +24,10 @@ Pregunta: *¿las cervezas se agrupan por cómo saben, y esos grupos coinciden co
 | `03_transformations.ipynb` | → Transformations | `data/processed/X_clustering.csv`, `ids.csv`, `weka/cervezas_features.arff` (sin etiquetas) |
 | `04_distance_measure.ipynb` | Methodology → Distance measure | comparación Minkowski / Aitchison / Mahalanobis |
 | `05_number_of_clusters.ipynb` | Methodology → Choosing the number of clusters | dendrograma y scree plot (Ward), codo de J, silueta, separación, EM con CV y BIC, estabilidad; k = 6 (5 igual de defendible) |
+| `06_real_beer_examples.ipynb` | Results / Discussion | grupos de cada modelo de Weka nombrados por su centroide y con cervezas reales, mapa de sabores, vecinos más cercanos, probabilidades del EM, plantilla de validación con expertos |
+
+Resultados de Weka en `weka/results/`: modelos (`.model`), salidas de texto, `asignaciones_weka.csv` (grupo de cada
+cerveza en cada modelo, extraído con `AddCluster`) y `em_cv_k12_probabilidades.csv` (filtro `ClusterMembership`).
 
 Figuras para Overleaf (PDF y PNG, en inglés) en `figs/report/`.
 
