@@ -3,17 +3,20 @@
 Dataset: **Beer Profile and Ratings** (Kaggle). 3.197 cervezas comerciales de 934 cerveceras y 111 estilos,
 con datos de BeerAdvocate. Sin valores ausentes declarados.
 
-Pregunta: *¿las cervezas se agrupan por cómo saben, y esos grupos coinciden con su estilo?*
+Pregunta: *¿se pueden agrupar las cervezas por cómo saben, sin usar ninguna etiqueta?*
 
 ## Ficheros
 
 | Fichero | Contenido |
 |---|---|
 | `data/raw/` | Descarga de Kaggle sin tocar (CSV, diccionario de descriptores, listas de nombres) |
-| `data/estilos_familias.csv` | 111 estilos → 10 familias (etiqueta externa; editable) |
+| `data/interim/cervezas_filtradas.csv` | Las 2.721 cervezas que pasan el filtro, con sus descriptores |
+| `data/processed/` | Matriz del clustering (`X_clustering.csv`), nombres (`ids.csv`) y criterios para elegir k |
 | `data/cervezas_destacadas.csv` | 33 cervezas conocidas para señalar en el mapa (incluye 4 españolas) |
-| `data/cervezas_limpio.csv` | Tabla preparada (ver columnas abajo) |
-| `scripts/preparar.py` | Genera la tabla preparada: `python scripts/preparar.py` |
+| `weka/cervezas_features.arff` | Las 11 variables del clustering para Weka |
+| `weka/results/` | Modelos, salidas y asignaciones de Weka |
+| `scripts/` | Métricas, tablas y figuras compactas del informe |
+| `figs/report/` | Figuras de los cuadernos y del informe |
 
 ## Cuadernos (`notebooks/`, kernel Python 3.15; ejecutar en orden)
 
@@ -25,11 +28,24 @@ Pregunta: *¿las cervezas se agrupan por cómo saben, y esos grupos coinciden co
 | `04_distance_measure.ipynb` | Methodology → Distance measure | comparación Minkowski / Aitchison / Mahalanobis |
 | `05_number_of_clusters.ipynb` | Methodology → Choosing the number of clusters | dendrograma y scree plot (Ward), codo de J, silueta, separación, EM con CV y BIC, estabilidad; k = 6 (5 igual de defendible) |
 | `06_real_beer_examples.ipynb` | Results / Discussion | grupos de cada modelo de Weka nombrados por su centroide y con cervezas reales, mapa de sabores, vecinos más cercanos, probabilidades del EM, plantilla de validación con expertos |
+| `07_k_medians_number_of_clusters.ipynb` | Methodology → Number of clusters (*k*-medianas) | codo, silueta, separación, tamaños y estabilidad; propone k = 6 (5 defendible); filas de las tablas `tab:k` y `tab:kmedians_k` |
+| `08_correlations_and_robustness.ipynb` | Discussion → qué perfiles son robustos | correlaciones totales y parciales, contraste con datos simulados de igual correlación, `fig_correlations_robustness` |
+| `09_variables_and_core_beers.ipynb` | Discussion → qué aporta cada variable; anexo C | varianza explicada por variable y método, *k*-means sin cada variable (300 inicios), `fig_variable_contribution`, `fig_core_border_beers` |
+
+El informe (LaTeX) y la presentación no están en el repositorio. Los cuadernos 08 y 09 y los scripts que preparan figuras y
+tablas para el informe las guardan en `report/`, una carpeta local que git ignora y que se crea sola si no existe. Las tablas
+de los anexos B–E se generan con `python scripts/tablas_anexo.py` a partir de los resultados de Weka y de las tablas que
+guarda el cuaderno 05 en `data/processed/k_seleccion_*.csv`.
 
 Resultados de Weka en `weka/results/`: modelos (`.model`), salidas de texto, `asignaciones_weka.csv` (grupo de cada
 cerveza en cada modelo, extraído con `AddCluster`) y `em_cv_k12_probabilidades.csv` (filtro `ClusterMembership`).
 
-Figuras para Overleaf (PDF y PNG, en inglés) en `figs/report/`.
+Enlaces single, complete, average y centroid, k-medianas y FarthestFirst: guarda los modelos en `weka/results/` con los
+nombres que indica la cabecera de `scripts/metricas_nuevos_metodos.py` y ejecuta `py -3.15 scripts/metricas_nuevos_metodos.py`.
+Calcula siluetas y ARI, dibuja `fig_linkage_dendrograms` y `fig_partitional_maps`, y escribe en
+`report/filas_nuevos_metodos.tex` las filas para las tablas del informe. Avisa si un modelo no cuadra con los datos.
+
+Figuras del informe (PDF y PNG, en inglés) en `figs/report/`.
 
 ## Cómo está construido el perfil de sabor
 
@@ -40,41 +56,29 @@ cerveza. Miden la percepción de los usuarios, no la química.
 ## Decisiones
 
 - **Min/Max IBU fuera:** son idénticos dentro de cada uno de los 111 estilos (el rango oficial del estilo).
-  Usarlos metería el estilo en el clustering e inflaría el acuerdo con él.
+  Usarlos metería el estilo en el clustering de forma indirecta.
 - **Salty fuera:** 59 % de ceros, mediana 0.
 - **ABV = 0 → ausente** (12 cervezas: lagers ámbar, milds, weizens). Los ABV extremos son reales
   (Schorschbock 57 %, Utopias 28 %): se usa log(ABV).
 - **Perfil en proporciones / log-cocientes (CLR)**, no en recuentos: la suma de descriptores depende de cuánto
-  texto había (ρ = 0,26 con el nº de reseñas). Columnas `p_*` (proporciones) y `clr_*` (log-cocientes, +1 a los recuentos).
-- **Filtro:** ≥ 10 reseñas, ABV conocido y ≥ 50 descriptores → **2.721 cervezas incluidas** (columna `incluida`).
+  texto había (ρ = 0,26 con el nº de reseñas). Se suma 1 a los recuentos antes del logaritmo.
+- **Filtro:** ≥ 10 reseñas, ABV conocido y ≥ 50 descriptores → **2.721 cervezas incluidas**.
 - **Nombres:** 104 traían la cervecera pegada; corregidos en `nombre`.
 
-## Clustering (`scripts/clustering.py`)
+## Clustering (Weka 3.9.6)
 
-`python scripts/clustering.py seleccion` (métricas k = 2..12 → `data/seleccion_k.csv`) y
-`python scripts/clustering.py final 6` (grupos → `data/cervezas_grupos.csv`, figuras en `figs/`).
-
-- **Variables:** CLR de los 10 descriptores + log(ABV), estandarizadas. Estilo, familia y valoraciones quedan fuera.
-- **k = 6 con k-means:** estabilidad bootstrap 0,85; sin grupos diminutos (a partir de k = 7 se separa uno de 22);
-  el BIC (cov. completa) es casi plano entre 6 y 8 (mínimo en 8). Siluetas bajas (≈ 0,18): los sabores forman un continuo.
-- **Robustez:** fusionar Bitter+Hoppy cambia poco los grupos (ARI 0,86). Ward y la mezcla gaussiana coinciden solo en
-  parte con k-means (ARI 0,36-0,44), coherente con la estructura débil.
-- **Acuerdo con el estilo sin haberlo usado:** NMI con la familia 0,39 (azar ≈ 0,004); con el estilo, 0,36.
-- **Grupos:** ácidas y afrutadas (191), afrutadas y especiadas (406), lupuladas y amargas (453), maltosas y ligeras (655),
-  con cuerpo y tostadas (448), fuertes y dulces (568).
-- **Valoraciones:** el grupo "maltosas y ligeras" (lagers de gran consumo) es el peor valorado (3,67 frente a 3,84-3,94).
-- **Sorpresas explicables:** Corona cae con las lupuladas por la lima (lime, lemon, citrus cuentan como ácido y afrutado);
-  96 de 400 lagers pálidas también, porque "grassy", "herbal" y "floral" cuentan como lupulado ("skunky" no está en el diccionario).
-
-## Weka (`scripts/exportar_weka.py`)
-
-- `weka/cervezas_clustering.arff`: las 11 variables del clustering ya estandarizadas + `familia` (último atributo,
-  nominal, sin tildes). `weka/cervezas_ids.csv`: mismo orden de filas con nombre, estilo y el grupo de Python.
-- SimpleKMeans: numClusters = 6, initializationMethod = k-means++, seed = 10, y en distanceFunction
-  (EuclideanDistance) **dontNormalize = True**. Cluster mode: *Classes to clusters evaluation* con `familia`.
-- Comprobado con Weka 3.9.6: grupos de 188/464/390/455/591/633; ARI con Python 0,95; NMI con la familia 0,39 (igual).
-- El "53 % incorrectly clustered" de Weka no es una tasa de error: asigna una sola familia a cada grupo
-  y hay 10 familias para 6 grupos.
+- **Variables:** CLR de los 10 descriptores + log(ABV), estandarizadas. Ni el estilo ni las valoraciones intervienen en los
+  modelos ni en su evaluación.
+- **Modelos:** jerárquico (Ward con k = 3 y 5; single, complete, average y centroid con k = 5), *k*-means, *k*-medianas y
+  FarthestFirst (k = 6), y EM (k = 6, y 12 por validación cruzada).
+- **En Weka:** distancia euclídea (Manhattan en *k*-medianas) con **dontNormalize = True**, porque los datos ya están
+  estandarizados. *k*-means: inicialización k-means++, `seed = 10`.
+- **Perfiles de *k*-means (k = 6):** ácidas y afrutadas (188), con cuerpo y maltosas (464), especiadas y afrutadas (390),
+  lupuladas y amargas (455), alcohólicas y dulces (591) y ligeras (633).
+- **Estabilidad:** ARI bootstrap 0,85. Siluetas bajas (≈ 0,18): los sabores forman un continuo, no grupos naturales.
+- **Acuerdo con *k*-means (ARI):** *k*-medianas 0,78; EM con k = 6, 0,72; Ward con k = 5, 0,49.
+- **Sorpresa explicable:** Corona cae con las lupuladas porque sus reseñas mencionan lima y limón, que cuentan como ácido y
+  afrutado.
 
 ## Avisos para la interpretación
 

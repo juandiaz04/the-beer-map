@@ -1,0 +1,36 @@
+=== Run information ===
+
+Scheme:       weka.clusterers.HierarchicalClusterer -N 5 -L AVERAGE -A "weka.core.EuclideanDistance -D -R first-last"
+Relation:     cervezas_perfil_sabor
+Instances:    2721
+Attributes:   11
+              clr_astringency
+              clr_body
+              clr_alcohol
+              clr_bitter
+              clr_sweet
+              clr_sour
+              clr_fruits
+              clr_hoppy
+              clr_spices
+              clr_malty
+              log_abv
+Test mode:    evaluate on training data
+
+
+=== Clustering model (full training set) ===
+
+
+
+Time taken to build model (full training data) : 19.38 seconds
+
+=== Model and evaluation on training set ===
+
+Clustered Instances
+
+0      2692 ( 99%)
+1         4 (  0%)
+2         2 (  0%)
+3        22 (  1%)
+4         1 (  0%)
+

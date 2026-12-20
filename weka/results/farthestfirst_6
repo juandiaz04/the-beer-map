@@ -1,0 +1,56 @@
+=== Run information ===
+
+Scheme:       weka.clusterers.FarthestFirst -N 6 -S 1
+Relation:     cervezas_perfil_sabor
+Instances:    2721
+Attributes:   11
+              clr_astringency
+              clr_body
+              clr_alcohol
+              clr_bitter
+              clr_sweet
+              clr_sour
+              clr_fruits
+              clr_hoppy
+              clr_spices
+              clr_malty
+              log_abv
+Test mode:    evaluate on training data
+
+
+=== Clustering model (full training set) ===
+
+
+FarthestFirst
+==============
+
+Cluster centroids:
+
+Cluster 0
+	 -1.155209 -0.237742 0.712516 -0.824236 -0.305022 -0.282303 -0.236235 -0.839957 2.212315 -0.016261 0.230412
+Cluster 1
+	 2.441321 -0.221368 -1.418777 -1.5976 2.381651 3.004348 2.349716 -0.734098 -2.14316 -3.760224 0.113171
+Cluster 2
+	 0.572408 3.842099 -1.516329 1.865513 0.683818 -3.008279 -3.156877 0.842538 0.411407 2.292805 -0.729335
+Cluster 3
+	 0.717714 0.197085 -1.894915 1.21399 0.521058 -0.006934 0.171841 1.560701 -2.503268 1.377097 -0.417151
+Cluster 4
+	 0.461546 2.053354 2.461641 0.153468 -2.11418 -0.445036 -1.832162 0.490532 -1.383486 1.276975 -6.5516
+Cluster 5
+	 1.850348 -1.242525 -0.908839 -1.218073 -2.083947 2.018396 0.841831 1.522574 1.151773 -4.390143 -0.568557
+
+
+
+Time taken to build model (full training data) : 0.02 seconds
+
+=== Model and evaluation on training set ===
+
+Clustered Instances
+
+0      1349 ( 50%)
+1       132 (  5%)
+2       134 (  5%)
+3       944 ( 35%)
+4        46 (  2%)
+5       116 (  4%)
+

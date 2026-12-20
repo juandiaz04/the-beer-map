@@ -1,0 +1,96 @@
+=== Run information ===
+
+Scheme:       weka.clusterers.EM -I 500 -N 6 -X 10 -max -1 -ll-cv 1.0E-6 -ll-iter 1.0E-6 -M 1.0E-6 -K 20 -num-slots 1 -S 3
+Relation:     cervezas_perfil_sabor
+Instances:    2721
+Attributes:   11
+              clr_astringency
+              clr_body
+              clr_alcohol
+              clr_bitter
+              clr_sweet
+              clr_sour
+              clr_fruits
+              clr_hoppy
+              clr_spices
+              clr_malty
+              log_abv
+Test mode:    evaluate on training data
+
+
+=== Clustering model (full training set) ===
+
+
+EM
+==
+
+Number of clusters: 6
+Number of iterations performed: 47
+
+
+                  Cluster
+Attribute               0       1       2       3       4       5
+                   (0.06)  (0.15)  (0.24)  (0.22)  (0.14)  (0.18)
+==================================================================
+clr_astringency
+  mean              1.2573   0.165 -0.9018  0.6201  0.0467 -0.1942
+  std. dev.          0.679  0.7707  0.7406  0.8529  0.5956  0.8903
+
+clr_body
+  mean             -0.4652 -0.7728 -0.0347 -0.0032 -0.8349   1.505
+  std. dev.         0.5769  0.5487  0.6372  0.6105  0.6047  0.7018
+
+clr_alcohol
+  mean             -0.2699 -0.6056   0.987 -0.3698 -0.1555 -0.1364
+  std. dev.         0.6545  0.7144  0.8944  0.7921  0.8042  0.8875
+
+clr_bitter
+  mean             -2.0063  0.7076 -0.5078   0.495 -0.8465  0.8673
+  std. dev.         0.8193  0.3552   0.635  0.4472  0.5757  0.5823
+
+clr_sweet
+  mean              0.8797 -0.8842  0.5644 -0.2905 -0.5175  0.4301
+  std. dev.         1.0467  0.7662  0.7219  0.8239  0.9823  0.7273
+
+clr_sour
+  mean              2.2584  0.5184 -0.1698 -0.3848  0.8148  -1.166
+  std. dev.         0.5089  0.3472  0.5541  0.4274  0.4778  0.6211
+
+clr_fruits
+  mean              1.6594  0.4472   0.264 -0.5905  0.8483 -1.2408
+  std. dev.         0.3639  0.4151  0.6404  0.5101  0.3597  0.7716
+
+clr_hoppy
+  mean              -1.322   1.067 -0.7898  0.7812 -0.3505 -0.0437
+  std. dev.         0.7374  0.3287  0.8473  0.5069  0.6504  0.6427
+
+clr_spices
+  mean             -0.5472 -0.7123  0.4388 -0.4056  0.7962  0.0629
+  std. dev.         0.8463  0.7694  1.0665    0.63  0.6738  0.9739
+
+clr_malty
+  mean             -1.8375  -0.484  0.0648   0.481 -0.9195  1.0912
+  std. dev.          1.011  0.6548  0.5594  0.4172   0.742   0.453
+
+log_abv
+  mean             -0.1054 -0.0917   0.729 -0.6542  0.0666  -0.093
+  std. dev.         0.7665  0.6311  0.8157  1.2832  0.6746  0.6691
+
+
+
+Time taken to build model (full training data) : 0.73 seconds
+
+=== Model and evaluation on training set ===
+
+Clustered Instances
+
+0       176 (  6%)
+1       399 ( 15%)
+2       651 ( 24%)
+3       624 ( 23%)
+4       388 ( 14%)
+5       483 ( 18%)
+
+
+Log likelihood: -12.48602
+

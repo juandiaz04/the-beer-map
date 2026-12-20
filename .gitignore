@@ -1,0 +1,28 @@
+# Se ignora todo lo que hay en la raíz...
+/*
+
+# ...excepto esto
+!/.gitignore
+!/README.md
+!/data/
+!/figs/
+!/notebooks/
+!/scripts/
+!/weka/
+
+# Temporales dentro de las carpetas incluidas
+.ipynb_checkpoints/
+__pycache__/
+~$*
+
+# Análisis exploratorio inicial: se conserva solo en local
+/data/cervezas_grupos.csv
+/data/cervezas_limpio.csv
+/data/estilos_familias.csv
+/data/seleccion_k.csv
+/figs/fig[1-4]_*.png
+/scripts/clustering.py
+/scripts/exportar_weka.py
+/scripts/preparar.py
+/weka/cervezas_clustering.arff
+/weka/cervezas_ids.csv
